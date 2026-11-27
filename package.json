@@ -1,0 +1,21 @@
+{
+  "name": "marcos-lacroix-portfolio",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfólio pessoal de Marcos Daniel Maximenco Lacroix — Engenheiro de Software Sênior | Especialista Java & AI Engineering",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "astro": "^7.4.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2"
+  }
+}

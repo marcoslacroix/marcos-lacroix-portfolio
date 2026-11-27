@@ -1,0 +1,100 @@
+---
+import { experiences } from '../data/experience';
+---
+
+<section
+  id="experiencia"
+  class="border-t border-zinc-200/80 dark:border-zinc-800/80 py-16 sm:py-24"
+>
+  <div class="mx-auto max-w-5xl px-5 sm:px-8">
+    <!-- Section Heading -->
+    <div class="max-w-2xl">
+      <p class="font-mono text-xs font-medium uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
+        02 · Trajetória
+      </p>
+      <h2 class="mt-2 text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-3xl">
+        Experiência profissional
+      </h2>
+      <p class="mt-3 text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
+        Histórico focado em sistemas críticos, otimização mensurável de performance e evolução arquitetural.
+      </p>
+    </div>
+
+    <!-- Vertical Timeline -->
+    <div class="mt-12 relative border-l border-zinc-200 dark:border-zinc-800 ml-2.5 sm:ml-3 space-y-12">
+      {
+        experiences.map((exp) => (
+          <article class="relative pl-7 sm:pl-10">
+            <!-- Timeline Node -->
+            <span
+              aria-hidden="true"
+              class:list={[
+                'absolute -left-[7px] top-1.5 flex h-3.5 w-3.5 items-center justify-center rounded-full ring-4 ring-zinc-50 dark:ring-zinc-950',
+                exp.current
+                  ? 'bg-emerald-500'
+                  : 'border-2 border-zinc-400 dark:border-zinc-600 bg-zinc-50 dark:bg-zinc-950',
+              ]}
+            />
+
+            <!-- Role Header -->
+            <div class="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
+              <div>
+                <h3 class="text-lg font-bold tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-xl">
+                  {exp.role}
+                  <span class="font-normal text-zinc-400 dark:text-zinc-600 mx-1.5">·</span>
+                  <span class="text-zinc-800 dark:text-zinc-200">{exp.company}</span>
+                </h3>
+                {exp.context && (
+                  <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+                    {exp.context}
+                  </p>
+                )}
+              </div>
+
+              <div class="flex items-center gap-2 shrink-0">
+                {exp.current && (
+                  <span class="inline-flex items-center rounded-full bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                    Atual
+                  </span>
+                )}
+                <time class="font-mono text-xs font-medium text-zinc-500 dark:text-zinc-400 tabular-nums">
+                  {exp.period}
+                </time>
+              </div>
+            </div>
+
+            <!-- Deliveries & Impacts -->
+            <ul class="mt-5 space-y-3.5">
+              {exp.highlights.map((item) => (
+                <li class="rounded-xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-900/35 p-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h4 class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                      {item.title}
+                    </h4>
+                    {item.metric && (
+                      <span class="inline-flex items-center rounded-md bg-emerald-500/10 px-2 py-0.5 font-mono text-xs font-medium text-emerald-700 dark:text-emerald-400 tabular-nums">
+                        {item.metric}
+                      </span>
+                    )}
+                  </div>
+                  <p class="mt-1.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                    {item.description}
+                  </p>
+                </li>
+              ))}
+            </ul>
+
+            <!-- Role Tech Stack -->
+            <ul class="mt-4 flex flex-wrap gap-1.5" aria-label={`Tecnologias utilizadas na ${exp.company}`}>
+              {exp.technologies.map((tech) => (
+                <li class="rounded-md bg-zinc-200/60 dark:bg-zinc-900 px-2.5 py-0.5 font-mono text-[11px] text-zinc-600 dark:text-zinc-400 border border-transparent dark:border-zinc-800/80">
+                  {tech}
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
