@@ -25,15 +25,16 @@ export const featuredProjects: FeaturedProject[] = [
     description:
       'Ecossistema completo de observabilidade e engenharia de performance integrando a stack LGTM (Loki, Grafana, Tempo, Prometheus/Micrometer), profiling contínuo de CPU e alocação TLAB com Pyroscope, mensageria observável com Apache Kafka (KRaft) e estudos empíricos de concorrência sob carga extrema com Grafana k6.',
     architectureHighlights: [
+      'Tuning de Mensageria & Concorrência: Conduzi benchmarks de estresse com Grafana k6, Spring Boot 4, Kafka, OpenTelemetry e Pyroscope no Java 21/25, ajustando buffers do Producer (linger.ms e max.block.ms) para alcançar vazão de 3.762 msg/s (+1.760%), latência mediana de 3,23 ms (-99,8%) e 0% de erro.',
       'Estudo comparativo em Java 25 (Virtual Threads vs. Platform Threads) sob estresse com Spring Boot e Kafka, reduzindo a latência p95 em até -71,3% e mitigando contenção de VUs.',
       'Mitigação de custo de exceções na JVM (writableStackTrace = false) e otimização de estruturas concorrentes lock-free (ConcurrentLinkedDeque vs. CopyOnWriteArrayList).',
       'Privacy by Design & LGPD: Utilitário de alta performance (PiiMasker) e toString() defensivo em Java Records para ofuscação determinística antes da ingestão no Loki/Tempo e Kafka.',
       'Segurança Shift-Left automatizada em dupla camada (pre-commit local e GitHub Actions) com Gitleaks e regras AST customizadas no Semgrep para detecção de CPF/CNPJ.',
     ],
     metrics: [
+      { label: 'Vazão Kafka (+1.760% · 0% erro)', value: '3.762 msg/s' },
+      { label: 'Latência Mediana (-99,8%)', value: '3,23 ms' },
       { label: 'Latência p95 (Java 25)', value: '-71,3%' },
-      { label: 'Dashboards Grafana', value: '6 provisionados' },
-      { label: 'Conformidade', value: 'LGPD Shift-Left' },
     ],
     technologies: [
       'Java 25',

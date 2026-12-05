@@ -24,14 +24,12 @@ export const experiences: ExperienceItem[] = [
     current: true,
     context: 'Liderança técnica transversal, engenharia de performance e inovação com IA',
     technologies: [
-      'Java 21/25',
+      'Java 21',
       'Spring Boot',
       'JVM & Heap Dump',
-      'Apache Kafka',
       'AWS S3 & SQS',
       'OpenTelemetry',
       'Grafana Pyroscope',
-      'Grafana k6',
       'Spec Driven Development',
     ],
     highlights: [
@@ -52,12 +50,6 @@ export const experiences: ExperienceItem[] = [
         metric: '60s → milissegundos',
         description:
           'Atuação transversal em três produtos core (mediasim, invian e proposal). Refatorei queries críticas de dashboard no Grafana, reduzindo o tempo de resposta de 60s para milissegundos com índices estratégicos e consultas sequenciais otimizadas.',
-      },
-      {
-        title: 'Tuning de Mensageria & Concorrência',
-        metric: '3.762 msg/s (+1.760%) · 0% erro',
-        description:
-          'Conduzi benchmarks de estresse com Grafana k6, Spring Boot 4, Kafka, OpenTelemetry e Pyroscope no Java 21/25, ajustando buffers do Producer (linger.ms e max.block.ms) para alcançar latência mediana de 3,23 ms (-99,8%).',
       },
       {
         title: 'Mitigação de Carrier Thread Pinning',
