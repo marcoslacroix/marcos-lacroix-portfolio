@@ -26,6 +26,7 @@ export const experiences: ExperienceItem[] = [
     technologies: [
       'Java 21/25',
       'Spring Boot',
+      'JVM & Heap Dump',
       'Apache Kafka',
       'AWS S3 & SQS',
       'OpenTelemetry',
@@ -39,6 +40,12 @@ export const experiences: ExperienceItem[] = [
         metric: 'Ganho de 10× (8m10s → 49s)',
         description:
           'Conduzi a refatoração e otimização de rotinas de cálculo de alto volume (processamento de 4.629 registros), reduzindo o loop principal de 8 minutos e 10 segundos para 49 segundos e o tempo ponta a ponta para 66 segundos.',
+      },
+      {
+        title: 'Diagnóstico de Heap Dump & Estabilidade em Produção',
+        metric: '~620 MB retidos eliminados',
+        description:
+          'Investiguei e resolvi reinicializações recorrentes em produção em uma API por meio de análise de heap dump, identificando um HashMap retendo ~620 MB em consultas com alto volume de UUIDs e excesso de memória em cabeçalhos HTTP (server.max-http-header-size de 5 MB sob concorrência). Reduzi o limite de cabeçalhos e apliquei limite na quantidade de UUIDs por requisição, eliminando os picos de memória.',
       },
       {
         title: 'Liderança Técnica & Queries Críticas',
@@ -61,11 +68,6 @@ export const experiences: ExperienceItem[] = [
         title: 'Arquitetura Orientada a Eventos & Cloud',
         description:
           'Implementei pipelines assíncronos resilientes com AWS S3 e Amazon SQS, incluindo retry exponencial, Dead Letter Queues (DLQ) e propagação segura de contexto (QueueSecurityContextService).',
-      },
-      {
-        title: 'Expansão Internacional & Localização',
-        description:
-          'Viabilizei a entrada de produtos no mercado português implementando validações de NIF europeu, internacionalização dinâmica (i18n) e integração em lote com a API Audience Forecast.',
       },
       {
         title: 'Inovação com IA (Spec Driven Development)',
