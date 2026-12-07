@@ -27,6 +27,7 @@ export const experiences: ExperienceItem[] = [
       'Java 21',
       'Spring Boot',
       'JVM & Heap Dump',
+      'Docker & Prometheus',
       'AWS S3 & SQS',
       'OpenTelemetry',
       'Grafana Pyroscope',
@@ -41,9 +42,15 @@ export const experiences: ExperienceItem[] = [
       },
       {
         title: 'Diagnóstico de Heap Dump & Estabilidade em Produção',
-        metric: '~620 MB retidos eliminados',
+        metric: '~820 MB de pressão eliminados',
         description:
-          'Investiguei e resolvi reinicializações recorrentes em produção em uma API por meio de análise de heap dump, identificando um HashMap retendo ~620 MB em consultas com alto volume de UUIDs e excesso de memória em cabeçalhos HTTP (server.max-http-header-size de 5 MB sob concorrência). Reduzi o limite de cabeçalhos e apliquei limite na quantidade de UUIDs por requisição, eliminando os picos de memória.',
+          'Diagnostiquei quedas silenciosas de contêiner em produção configurando captura automática de heap dump na JVM, evitando aumento cego de infraestrutura. Identifiquei dois ofensores combinados: um HashMap ocupando 620 MB em consultas sem limite de UUIDs e buffers HTTP superdimensionados (server.max-http-header-size=5000KB consumindo ~200 MB em apenas 26 requisições simultâneas). Como trade-off seguro contra regressões, protegi a API na borda limitando UUIDs por requisição e redimensionei o limite de cabeçalhos, eliminando os reinícios.',
+      },
+      {
+        title: 'Investigação de OOM Latente (JVM em Contêineres & Old Gen)',
+        metric: '0 OOM · Old Gen estabilizada',
+        description:
+          'Conduzi a análise de causa raiz e o post-mortem de falhas OutOfMemoryError expostas após alta de ~40% no tráfego. Identifiquei dois defeitos latentes combinados: ENTRYPOINT Docker ignorando $JAVA_OPTS (restringindo o heap a 1/4 do limite do contêiner, ~250 MiB) e job agendado carregando e-mails HTML pendentes sem paginação (~180 MB retidos na Old Gen pós-GC). Corrigi o dimensionamento da JVM respeitando o orçamento de non-heap e refatorei o processamento para lotes paginados cobertos por testes unitários, comprovando a normalização via Prometheus (jvm_memory_max_bytes e jvm_gc_live_data_size_bytes).',
       },
       {
         title: 'Liderança Técnica & Queries Críticas',
