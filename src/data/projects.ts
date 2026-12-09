@@ -3,16 +3,31 @@ export interface ProjectMetric {
   value: string;
 }
 
+export interface ArchitectureStage {
+  stage: string;
+  title: string;
+  protocol: string;
+  summary: string;
+}
+
+export interface ArchitectureDecision {
+  title: string;
+  rationale: string;
+}
+
 export interface FeaturedProject {
   slug: string;
   name: string;
   tagline: string;
   category: string;
   description: string;
+  architectureFlow?: ArchitectureStage[];
+  architectureDecisions?: ArchitectureDecision[];
   architectureHighlights: string[];
   metrics: ProjectMetric[];
   technologies: string[];
-  repoUrl: string;
+  repoUrl?: string;
+  visibilityLabel?: string;
 }
 
 export const featuredProjects: FeaturedProject[] = [
@@ -78,5 +93,87 @@ export const featuredProjects: FeaturedProject[] = [
       'Session Telemetry (JSONL)',
     ],
     repoUrl: 'https://github.com/marcoslacroix/agy-ops-hub',
+  },
+  {
+    slug: 'github-triagem-vagas',
+    name: 'github-triagem-vagas',
+    category: 'AI Engineering · Serverless Pipeline · Protocolos RFC 5322 / IMAP',
+    tagline:
+      'Pipeline serverless de descoberta, triagem semântica com IA Generativa (Structured Outputs) e composição automatizada de rascunhos Human-in-the-Loop via protocolo IMAP.',
+    description:
+      'Automação cloud-native executada em runners efêmeros do GitHub Actions para curadoria diária de oportunidades técnicas em repositórios da comunidade no GitHub. Combina sanitização determinística pré-LLM para economia de tokens, inferência tipada com Google Gemini Flash, controle de idempotência e cooldown temporal versionado via GitOps e gravação atômica de envelopes MIME multipart diretamente na caixa de rascunhos para revisão humana antes de qualquer envio.',
+    visibilityLabel: 'Repositório Privado · Produção Serverless',
+    metrics: [
+      { label: 'Execução Diária (Zero Infra)', value: 'GitHub Actions' },
+      { label: 'Otimização de Tokens LLM', value: 'Cooldown 7d + Regex' },
+      { label: 'Governança de Envio', value: '100% Human-in-the-Loop' },
+    ],
+    architectureFlow: [
+      {
+        stage: '01',
+        title: 'Ingestão & Sanitização',
+        protocol: 'GitHub REST API v3',
+        summary:
+          'Coleta incremental multi-repo filtrada por created_at, exclusão de Pull Requests, limpeza de comentários HTML de templates, desofuscação léxica e fallback no perfil do autor.',
+      },
+      {
+        stage: '02',
+        title: 'Idempotência & Cooldown',
+        protocol: 'Stateful GitOps (JSON)',
+        summary:
+          'Short-circuit determinístico pré-LLM com histórico de Issues e janela de cooldown de 7 dias por destinatário, evitando inferências repetidas em lotes de múltiplos squads.',
+      },
+      {
+        stage: '03',
+        title: 'Triagem Semântica IA',
+        protocol: 'Gemini Flash · JSON Schema',
+        summary:
+          'Avaliação tipada (response_schema estrito, temperature=0.3) com cadeia de fallback multi-modelo, calculando score arquitetural e respeitando padrões de assunto exigidos.',
+      },
+      {
+        stage: '04',
+        title: 'Composição MIME & Draft',
+        protocol: 'IMAP4_SSL · RFC 5322 / 6154',
+        summary:
+          'Descoberta dinâmica da mailbox \\Drafts e APPEND atômico de envelope multipart/mixed (text/plain + text/html + PDF anexado) para revisão humana final.',
+      },
+    ],
+    architectureDecisions: [
+      {
+        title: 'IMAP4_SSL + App Password vs. Gmail REST OAuth2',
+        rationale:
+          'Credenciais OAuth2 em modo Testing expiram o refresh_token a cada 7 dias em pipelines headless. O protocolo IMAP sobre TLS com descoberta da flag \\Drafts (RFC 6154) garante operação contínua zero-maintenance sem servidor externo de renovação.',
+      },
+      {
+        title: 'Coleta Temporal Aberta vs. Filtro Estrito ?labels=',
+        rationale:
+          'O filtro de labels da API do GitHub opera como AND booleano estrito e descarta Issues parcialmente categorizadas. A ingestão por janela temporal somada ao pré-filtro regex local maximiza recall mantendo custo zero de LLM em itens sem contato válido.',
+      },
+      {
+        title: 'Persistência Declarativa GitOps ([skip ci]) vs. Banco Externo',
+        rationale:
+          'Versionar o estado (histórico de Issues, mapa de cooldown e trilha CSV) via auto-commit com [skip ci] em runners efêmeros elimina infraestrutura de banco de dados, oferece auditoria nativa em Git e observabilidade via $GITHUB_STEP_SUMMARY.',
+      },
+      {
+        title: 'Confirmação Transacional Pós-APPEND (At-Least-Once)',
+        rationale:
+          'O identificador da Issue e o timestamp de cooldown só são persistidos após confirmação OK do comando IMAP APPEND pelo servidor de e-mail, prevenindo perda silenciosa de registros em falhas transitórias de rede.',
+      },
+    ],
+    architectureHighlights: [
+      'Observabilidade nativa no CI/CD com publicação automática de relatórios Markdown ($GITHUB_STEP_SUMMARY) consolidando volume coletado, score de aderência, descartes e economia por cooldown.',
+      'Modo de simulação não-destrutivo (--dry-run e --crawl-only) via CLI e workflow_dispatch parametrizado, isolando testes de extração e prompt sem mutação de estado nem gravação IMAP.',
+      'Construção de mensagens RFC 5322 multipart/mixed aninhando multipart/alternative (evitando quebras rígidas de 78 colunas em clientes móveis) junto ao anexo binário application/pdf.',
+    ],
+    technologies: [
+      'Python 3.12',
+      'Google Gemini API (Structured Outputs)',
+      'GitHub REST API v3',
+      'GitHub Actions (Cron & Workflow Dispatch)',
+      'IMAP4_SSL (RFC 5322 / RFC 6154)',
+      'MIME Multipart Composition',
+      'Stateful GitOps ([skip ci])',
+      'Human-in-the-Loop AI',
+    ],
   },
 ];

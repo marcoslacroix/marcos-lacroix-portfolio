@@ -27,7 +27,7 @@ marcos-lacroix-portfolio/
 │   ├── data/
 │   │   ├── experience.ts    # Linha do tempo de experiências profissionais
 │   │   ├── profile.ts       # Resumo, métricas, skills, formação e links
-│   │   └── projects.ts      # Projetos em destaque (observability-hub, agy-ops-hub)
+│   │   └── projects.ts      # Projetos em destaque (observability-hub, agy-ops-hub, github-triagem-vagas)
 │   ├── layouts/
 │   │   └── Layout.astro
 │   ├── pages/
