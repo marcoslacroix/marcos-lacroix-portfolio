@@ -26,6 +26,7 @@ export const experiences: ExperienceItem[] = [
     technologies: [
       'Java 21',
       'Spring Boot',
+      'Redis',
       'JVM & Heap Dump',
       'Docker & Prometheus',
       'AWS S3 & SQS',
@@ -39,6 +40,12 @@ export const experiences: ExperienceItem[] = [
         metric: 'Ganho de 10× (8m10s → 49s)',
         description:
           'Conduzi a refatoração e otimização de rotinas de cálculo de alto volume (processamento de 4.629 registros), reduzindo o loop principal de 8 minutos e 10 segundos para 49 segundos e o tempo ponta a ponta para 66 segundos.',
+      },
+      {
+        title: 'Consultas Assíncronas com Polling & Redis (Resiliência a Timeouts)',
+        metric: '0 timeouts 504 · Multi-réplica',
+        description:
+          'Diagnostiquei falhas recorrentes de HTTP 504 em integrações de longa duração (~130s), isolando o corte por timeout de infraestrutura (ALB/Kong aos ~60s) sem precisar refatorar procedures legadas nem elevar limites globais do gateway. Projetei uma arquitetura assíncrona com polling (202 Accepted) e estado compartilhado em Redis com TTL para múltiplas réplicas, desacoplando threads HTTP e conexões de banco (HikariCP) durante a espera. Implementei executores isolados com controle de concorrência/backpressure (503), deduplicação atômica de requisições simultâneas (setIfAbsent), validação estrita de titularidade sem expor tokens, shutdown gracioso e métricas no Prometheus.',
       },
       {
         title: 'Diagnóstico de Heap Dump & Estabilidade em Produção',
